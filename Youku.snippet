@@ -1,0 +1,14 @@
+#!name = 优酷去广告
+#!desc = 去除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 并在 App「我的 → 资产 · 服务 → Youku」内置46项可视化开关面板
+#!author = 杏九
+
+^https?:\/\/(amdc\.m\.youku\.com|msgacs\.youku\.com|adx-core\.youku\.com|adx-open-service\.youku\.com|cad\.youku\.com|ykad-data\.youku\.com|youku-dsp-cdn\.youku\.com|youku-crm-product\.youku\.com|[^\/]+\.atm\.youku\.com|[^\/]+\.innoads\.cn|[^\/]+\.yunxish\.com|cpc-service-square\.iggrowth\.cn|cap-rta-toc\.wldmarket\.com|v2\.reachmax\.cn|tk2\.vlion\.cn|sdk\.1rtb\.net|sdk-log\.partner\.sm\.cn|impdsp\.meituan\.com|clickdsp\.meituan\.com|t-dsp\.pinduoduo\.com|origin-api\.vryfh\.top|rcv\.aiclk\.com)\/ url reject-200
+
+^https:\/\/activity\.youku\.com\/youku-clean-settings url script-analyze-echo-response https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+^https:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$) url script-analyze-echo-response https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+^https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$) url script-analyze-echo-response https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|vip\.vserve\.dialog\.query)\/ url script-analyze-echo-response https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+^https:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+^https:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ url script-response-body https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+
+hostname = yk-ssp.ad.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com, amdc.m.youku.com, msgacs.youku.com, adx-core.youku.com, adx-open-service.youku.com, cad.youku.com, ykad-data.youku.com, youku-dsp-cdn.youku.com, youku-crm-product.youku.com, *.atm.youku.com, *.innoads.cn, *.yunxish.com, cpc-service-square.iggrowth.cn, cap-rta-toc.wldmarket.com, v2.reachmax.cn, tk2.vlion.cn, sdk.1rtb.net, sdk-log.partner.sm.cn, impdsp.meituan.com, clickdsp.meituan.com, t-dsp.pinduoduo.com, origin-api.vryfh.top, rcv.aiclk.com
