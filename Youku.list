@@ -1,0 +1,41 @@
+#!name = 优酷私有协议拦截分流（Quantumult X）
+# 配合Youku.snippet使用 分流策略选择reject
+#!author = 杏九
+#!homepage = https://github.com/xingjiu29/Youku
+#!tag = 去广告
+
+host, amdc.m.youku.com, reject
+host, msgacs.youku.com, reject
+ip-cidr, 203.119.169.134/32, reject, no-resolve
+ip-cidr, 203.119.169.225/32, reject, no-resolve
+ip-cidr, 39.98.22.144/32, reject, no-resolve
+ip-cidr, 203.119.191.219/32, reject, no-resolve
+ip-cidr, 203.119.169.70/32, reject, no-resolve
+ip-cidr, 11.165.222.230/32, reject, no-resolve
+ip6-cidr, 2408:4001:f00::19e/128, reject, no-resolve
+ip6-cidr, 2408:4001:f10::1f2/128, reject, no-resolve
+ip6-cidr, 2408:4001:f10::c6/128, reject, no-resolve
+ip6-cidr, 2408:4001:f00::bc/128, reject, no-resolve
+ip6-cidr, 2408:4001:f10::fe/128, reject, no-resolve
+ip-cidr, 59.82.113.219/32, reject, no-resolve
+ip-cidr, 59.82.113.10/32, reject, no-resolve
+host, adx-core.youku.com, reject
+host, adx-open-service.youku.com, reject
+host, cad.youku.com, reject
+host, ykad-data.youku.com, reject
+host, youku-dsp-cdn.youku.com, reject
+host, youku-crm-product.youku.com, reject
+host-suffix, atm.youku.com, reject
+host-suffix, innoads.cn, reject
+host-suffix, yunxish.com, reject
+host, cpc-service-square.iggrowth.cn, reject
+host, cap-rta-toc.wldmarket.com, reject
+host, v2.reachmax.cn, reject
+host, tk2.vlion.cn, reject
+host, sdk.1rtb.net, reject
+host, sdk-log.partner.sm.cn, reject
+host, impdsp.meituan.com, reject
+host, clickdsp.meituan.com, reject
+host, t-dsp.pinduoduo.com, reject
+host, origin-api.vryfh.top, reject
+host, rcv.aiclk.com, reject
