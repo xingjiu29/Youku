@@ -2,14 +2,39 @@
 #!desc = AMDC/QUIC/SPDY 私有协议拦截强制回退标准 HTTPS
 #!author = 杏九
 #!tag = 去广告
-#!icon = 
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg
+#!loon_version = 3.5.3(1014)
 
 [Argument]
 tabShortDrama = switch, true, tag = 底栏-短剧Tab, desc = 隐藏底部导航栏中的短剧标签
 tabVip = switch, true, tag = 底栏-会员Tab, desc = 隐藏底部导航栏中的会员标签
 tabFindMovie = switch, true, tag = 底栏-淘好片Tab, desc = 隐藏底部导航栏中的淘好片标签
-sPreset = switch, true, tag = 搜索-搜索框预设热词, desc = 隐藏首页与搜索框默认推荐词
+homeTopIcon = switch, true, tag = 首页-顶栏运营图标与悬浮球, desc = 隐藏首页顶部学习时刻图标及活动悬浮球
+homePromo = switch, true, tag = 首页-老朋友限时特惠横幅, desc = 隐藏首页顶部会员特惠横幅卡片
+sbCoin = switch, true, tag = 侧边栏-酷金币兑好礼, desc = 隐藏首页左侧边栏酷金币签到与任务模块
+sbBuy = switch, true, tag = 侧边栏-周边好物, desc = 隐藏首页左侧边栏优酷购/小卡/周边模块
+sbGame = switch, true, tag = 侧边栏-即点即玩, desc = 隐藏首页左侧边栏小游戏与抽奖模块
+sPreset = switch, true, tag = 搜索-搜索框预设热词, desc = 隐藏首页与搜索框默认填充推荐词
+sAI = switch, true, tag = 搜索-AI搜索入口与问AI, desc = 隐藏搜索主页AI图标/气泡及结果页问AI
+sDiscover = switch, true, tag = 搜索-搜索发现, desc = 隐藏搜索主页搜索发现热词区
+sRank = switch, true, tag = 搜索-榜单与筛选找片, desc = 隐藏搜索主页热搜榜单与筛选找片区
+sShortVideoTab = switch, true, tag = 搜索-短视频Tab, desc = 隐藏搜索结果顶部短视频分类标签
+sRelSearch = switch, true, tag = 搜索-相关搜索, desc = 隐藏搜索结果信息流中的相关搜索词卡
+sRelWorks = switch, true, tag = 搜索-相关作品, desc = 隐藏搜索结果中的相关作品推荐块
+sRelShortVideo = switch, true, tag = 搜索-相关短视频, desc = 隐藏搜索结果中的相关短视频横滑块
+sMoreWorks = switch, true, tag = 搜索-更多影视作品, desc = 隐藏搜索结果底部更多影视作品推荐流
+mineHot = switch, true, tag = 我的-畅享热播好内容, desc = 隐藏我的页热播剧集横滑卡片
+minePromo = switch, true, tag = 我的-会员特惠横条, desc = 隐藏我的页会员特惠与现金红包引导条
+mineGrid = switch, true, tag = 我的-权益活动福利九宫格, desc = 隐藏我的页会员权益/兴趣活动/福利中心九宫格
+mineRec = switch, true, tag = 我的-今日专属推荐与猜你喜欢, desc = 隐藏我的页底部推荐与猜你喜欢信息流
 vipCoin = switch, true, tag = 会员-酷金币兑好物, desc = 隐藏会员页中的酷金币兑好物与任务模块
+playDirectCard = switch, true, tag = 播放页-直通卡Tab, desc = 隐藏播放页顶部直通卡标签
+playBookmark = switch, true, tag = 播放页-抽书签Tab, desc = 隐藏播放页顶部抽书签标签
+playRoleWall = switch, true, tag = 播放页-角色墙Tab, desc = 隐藏播放页顶部角色墙标签
+playExtraTabs = switch, true, tag = 播放页-其他活动Tab, desc = 隐藏云周边/对对碰/剧乐部/星星卡等运营标签
+playRec = switch, true, tag = 播放页-为你推荐, desc = 隐藏播放页下方为你推荐剧集流
+cmtNotice = switch, true, tag = 讨论区-顶部滚动公告, desc = 隐藏讨论区顶部新剧与活动横幅公告
+cmtTopic = switch, true, tag = 讨论区-主创团建与热聊, desc = 隐藏讨论区主创团建及话题互动横卡
 
 [Rule]
 DOMAIN, amdc.m.youku.com, REJECT
@@ -55,11 +80,12 @@ DOMAIN, origin-api.vryfh.top, REJECT
 DOMAIN, rcv.aiclk.com, REJECT
 
 [Script]
-http-request ^https:\/\/activity\.youku\.com\/youku-clean-settings script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-开关面板, argument={tabShortDrama,tabVip,tabFindMovie,sPreset,vipCoin}
+http-request ^https:\/\/activity\.youku\.com\/youku-clean-settings script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-开关面板, argument={tabShortDrama,tabVip,tabFindMovie,homeTopIcon,homePromo,sbCoin,sbBuy,sbGame,sPreset,sAI,sDiscover,sRank,sShortVideoTab,sRelSearch,sRelWorks,sRelShortVideo,sMoreWorks,mineHot,minePromo,mineGrid,mineRec,vipCoin,playDirectCard,playBookmark,playRoleWall,playExtraTabs,playRec,cmtNotice,cmtTopic}
+http-request ^https:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-云控本地极速下发
 http-request ^https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-极速去广告
 http-request ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|vip\.vserve\.dialog\.query)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-弹窗拦截
-http-response ^https:\/\/dorangesource\.alicdn\.com\/(im|ns)[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-云控降级与广告总控
-http-response ^https:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-去贴片与内容净化, argument={tabShortDrama,tabVip,tabFindMovie,sPreset,vipCoin}
+http-response ^https:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-云控索引接管
+http-response ^https:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-去广告与内容净化, argument={tabShortDrama,tabVip,tabFindMovie,homeTopIcon,homePromo,sbCoin,sbBuy,sbGame,sPreset,sAI,sDiscover,sRank,sShortVideoTab,sRelSearch,sRelWorks,sRelShortVideo,sMoreWorks,mineHot,minePromo,mineGrid,mineRec,vipCoin,playDirectCard,playBookmark,playRoleWall,playExtraTabs,playRec,cmtNotice,cmtTopic}
 
 [MitM]
 hostname = yk-ssp.ad.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com
